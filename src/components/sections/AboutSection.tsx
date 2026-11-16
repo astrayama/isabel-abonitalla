@@ -36,7 +36,7 @@ export const AboutSection: React.FC = () => {
           from zero to paying customers.
         </p>
         <p className="mt-3.5 text-lg leading-[1.65] text-ink-soft">
-          Currently finishing a cloud computing degree at Purdue and looking for PM or product engineer roles.
+          Recently finished a cloud computing degree from Purdue and looking for PM or product engineer roles.
         </p>
         <div className="mt-[26px] flex flex-wrap gap-2.5">
           <a href={links.resume} target="_blank" rel="noopener noreferrer" className={cn(pillLink, 'bg-ink px-[22px] text-on-ink')}>

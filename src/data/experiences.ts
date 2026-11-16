@@ -21,8 +21,8 @@ export const experiences: Experience[] = [
     tag: "school",
     fileName: "purdue.edu",
     note: "3.99 GPA",
-    startDate: "",
-    endDate: "Present",
+    startDate: "July 2025",
+    endDate: "Nov 2026",
     location: "",
     logoUrl: "",
     bullets: []

@@ -6,14 +6,14 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/isabel-abonitalla',
   github: 'https://github.com/astrayama',
   devpost: 'https://devpost.com/isabiiil',
-  creativeWorks: 'https://isa23-links.vercel.app/',
+  creativeWorks: 'https://screenseiji.com/',
   upwork: 'https://www.upwork.com/freelancers/~01da5c274739c25969',
 };
 
 export const tickerText =
-  "★ Isabel's portfolio ★ CS undergrad @ Purdue ★ 18× hackathon winner ★ MLH Top 50 ★ product builder ★ accessibility advocate ★ open to PM + product engineer roles";
+  "★ Isabel's portfolio ★ CS grad from Purdue ★ 18× hackathon winner ★ MLH Top 50 ★ product builder ★ accessibility advocate ★ open to PM + product engineer roles";
 
-export const typewriterRoles = ['a product builder', 'a CS undergrad', 'an accessibility advocate'];
+export const typewriterRoles = ['a product builder', 'a CS grad', 'an accessibility advocate'];
 
 export const heroChips: { label: string; tint: Tint }[] = [
   { label: 'Purdue', tint: 'lilac' },
@@ -23,7 +23,7 @@ export const heroChips: { label: string; tint: Tint }[] = [
 ];
 
 export const quickFacts: [label: string, value: string][] = [
-  ['STUDYING', 'cloud computing @ Purdue'],
+  ['STUDIED', 'cloud computing @ Purdue'],
   ['GPA', '3.99'],
   ['HACKATHONS', '18× winner'],
   ['MLH', 'Top 50 of 135,000+'],

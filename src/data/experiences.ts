@@ -18,10 +18,10 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     company: "Purdue",
-    role: "Cloud computing degree",
+    role: "BS in Cloud Computing & Solutions",
     tag: "school",
     fileName: "purdue.edu",
-    note: "3.99 GPA",
+    note: "3.92 GPA",
     startDate: "Jul 2025",
     endDate: "Nov 2026",
     location: "",

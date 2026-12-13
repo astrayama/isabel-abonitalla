@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T07:39:10.577037+00:00",
+  "title": "Design System: Isabel Abonitalla Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Plum Ink",
+        "canonical": "#2b1d3f",
+        "tonalRamp": [
+          "#251e2f",
+          "#3e2a5b",
+          "#5b3d85",
+          "#7750af",
+          "#987ac2",
+          "#b8a4d5",
+          "#d6cbe7",
+          "#f2eff5"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4a3a5f",
+        "tonalRamp": [
+          "#25212c",
+          "#403252",
+          "#5e4978",
+          "#7b619e",
+          "#9b87b6",
+          "#bbadcd",
+          "#d7cfe2",
+          "#f2f0f4"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Plum",
+        "canonical": "#5c4a72",
+        "tonalRamp": [
+          "#26212b",
+          "#413450",
+          "#5f4c76",
+          "#7d649b",
+          "#9c89b3",
+          "#bbafcb",
+          "#d8d1e1",
+          "#f2f1f4"
+        ]
+      },
+      "desk": {
+        "role": "neutral",
+        "displayName": "Blush Desk",
+        "canonical": "#ffe4f0",
+        "tonalRamp": [
+          "#3d0f24",
+          "#85003b",
+          "#c20056",
+          "#ff0071",
+          "#ff3d93",
+          "#ff7ab5",
+          "#ffb2d4",
+          "#faebf1"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Binder Paper",
+        "canonical": "#fffdfe",
+        "tonalRamp": [
+          "#3d0f26",
+          "#850042",
+          "#c20061",
+          "#ff0080",
+          "#ff3d9e",
+          "#ff7abd",
+          "#ffb2d9",
+          "#faebf2"
+        ]
+      },
+      "paper-dot": {
+        "role": "neutral",
+        "displayName": "Paper Dot",
+        "canonical": "#f3dcea",
+        "tonalRamp": [
+          "#311b29",
+          "#632249",
+          "#90316b",
+          "#be418d",
+          "#ce6fa8",
+          "#dd9cc4",
+          "#ebc6dd",
+          "#f6eff3"
+        ]
+      },
+      "pink": {
+        "role": "primary",
+        "displayName": "Hot Pink",
+        "canonical": "#ff4fa3",
+        "tonalRamp": [
+          "#3d0f25",
+          "#85003f",
+          "#c2005c",
+          "#ff007a",
+          "#ff3d9a",
+          "#ff7aba",
+          "#ffb2d7",
+          "#faebf2"
+        ]
+      },
+      "pink-deep": {
+        "role": "primary",
+        "displayName": "Deep Pink",
+        "canonical": "#d81f78",
+        "tonalRamp": [
+          "#371526",
+          "#741140",
+          "#a9185e",
+          "#df207c",
+          "#e7569b",
+          "#ee8bbb",
+          "#f5bcd8",
+          "#f8edf2"
+        ]
+      },
+      "pink-press": {
+        "role": "primary",
+        "displayName": "Pressed Pink",
+        "canonical": "#c2186a",
+        "tonalRamp": [
+          "#381426",
+          "#760f40",
+          "#ac155e",
+          "#e31c7c",
+          "#ea539b",
+          "#f089bb",
+          "#f7bbd8",
+          "#f8ecf2"
+        ]
+      },
+      "pink-wash": {
+        "role": "secondary",
+        "displayName": "Pink Wash",
+        "canonical": "#ffe3f0",
+        "tonalRamp": [
+          "#3d0f25",
+          "#85003e",
+          "#c2005a",
+          "#ff0076",
+          "#ff3d97",
+          "#ff7ab8",
+          "#ffb2d6",
+          "#faebf2"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Cyan",
+        "canonical": "#38c6ee",
+        "tonalRamp": [
+          "#13313a",
+          "#0a627a",
+          "#0f8fb3",
+          "#14bceb",
+          "#4cccf0",
+          "#85dcf5",
+          "#b9ebf9",
+          "#ecf6f9"
+        ]
+      },
+      "cyan-wash": {
+        "role": "secondary",
+        "displayName": "Cyan Wash",
+        "canonical": "#dcf5fd",
+        "tonalRamp": [
+          "#12313b",
+          "#07617d",
+          "#0a8db7",
+          "#0ebaf1",
+          "#48cbf5",
+          "#82dbf8",
+          "#b7eafb",
+          "#ebf6f9"
+        ]
+      },
+      "lemon": {
+        "role": "secondary",
+        "displayName": "Lemon",
+        "canonical": "#fff07a",
+        "tonalRamp": [
+          "#3d380f",
+          "#857600",
+          "#c2ac00",
+          "#ffe200",
+          "#ffe93d",
+          "#fff07a",
+          "#fff6b2",
+          "#faf8eb"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Lilac",
+        "canonical": "#c7a6ff",
+        "tonalRamp": [
+          "#200f3d",
+          "#310085",
+          "#4800c2",
+          "#5f00ff",
+          "#853dff",
+          "#ac7aff",
+          "#cfb2ff",
+          "#f0ebfa"
+        ]
+      },
+      "lilac-wash": {
+        "role": "secondary",
+        "displayName": "Lilac Wash",
+        "canonical": "#efe6ff",
+        "tonalRamp": [
+          "#200f3d",
+          "#300085",
+          "#4600c2",
+          "#5c00ff",
+          "#833dff",
+          "#aa7aff",
+          "#ceb2ff",
+          "#f0ebfa"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint",
+        "canonical": "#b9f2dc",
+        "tonalRamp": [
+          "#16362a",
+          "#15704d",
+          "#1ea370",
+          "#28d793",
+          "#5ce1ad",
+          "#8feac7",
+          "#bef3df",
+          "#edf8f3"
+        ]
+      },
+      "peach": {
+        "role": "secondary",
+        "displayName": "Peach",
+        "canonical": "#ffc9a8",
+        "tonalRamp": [
+          "#3d210f",
+          "#853200",
+          "#c24a00",
+          "#ff6100",
+          "#ff873d",
+          "#ffad7a",
+          "#ffd0b2",
+          "#faf0eb"
+        ]
+      },
+      "cut-white": {
+        "role": "neutral",
+        "displayName": "Cut White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Her name on puffy stickers; case-study hero name."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on puffy label stickers."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Achievement values."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project titles and in-page subheads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "About note and case-study prose at about 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, metadata, tabs."
+      },
+      "hand-note": {
+        "displayName": "Hand Note",
+        "purpose": "Asides beside page titles and the photo caption."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sticker",
+        "value": "0 0 0 4px #fff, 0 1px 0 rgba(43,29,63,0.06), 0 6px 14px -6px rgba(43,29,63,0.35)",
+        "purpose": "Every flat content sticker: white die-cut edge plus soft drop."
+      },
+      {
+        "name": "sticker-lift",
+        "value": "0 0 0 4px #fff, 0 2px 0 rgba(43,29,63,0.06), 0 14px 24px -10px rgba(43,29,63,0.4)",
+        "purpose": "The photo sticker."
+      },
+      {
+        "name": "puffy",
+        "value": "0 0 0 5px #fff, inset 0 -5px 0 rgba(43,29,63,0.14), inset 0 5px 8px rgba(255,255,255,0.55), 0 2px 0 rgba(43,29,63,0.06), 0 14px 24px -10px rgba(43,29,63,0.4)",
+        "purpose": "Names, page titles, role labels. The inset bottom band is the pressed rim (side-tab detector ignored for globals.css)."
+      },
+      {
+        "name": "die-cut-figure",
+        "value": "drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 10px 12px rgba(43,29,63,0.3))",
+        "purpose": "Cut-out avatar following its alpha (filter, not box-shadow)."
+      },
+      {
+        "name": "binder",
+        "value": "0 2px 0 rgba(43,29,63,0.05), 0 30px 60px -30px rgba(43,29,63,0.45)",
+        "purpose": "Binder sheet on the desk."
+      },
+      {
+        "name": "button-primary-glow",
+        "value": "0 4px 10px -4px rgba(216,31,120,0.7)",
+        "purpose": "Primary button."
+      },
+      {
+        "name": "tab-active",
+        "value": "3px 4px 10px -4px rgba(43,29,63,0.5)",
+        "purpose": "Current index tab."
+      }
+    ],
+    "motion": [
+      {
+        "name": "peel",
+        "value": "500ms cubic-bezier(.22,1,.36,1); rotate -58deg, translate -18% -4%, fade",
+        "purpose": "Signature peel of the photo sticker; static swap under reduced motion."
+      },
+      {
+        "name": "tab-grow",
+        "value": "200ms width, box-shadow",
+        "purpose": "Index tab hover and current state."
+      },
+      {
+        "name": "control",
+        "value": "150ms transform, box-shadow, background-color; active translateY(1px)",
+        "purpose": "Buttons and pills."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation and transition 0.01ms, scroll-behavior auto",
+        "purpose": "Global prefers-reduced-motion reset."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ],
+    "focus": {
+      "value": "outline: 3px solid #2b1d3f; outline-offset: 3px; border-radius: 10px",
+      "purpose": "Global :focus-visible."
+    },
+    "selection": {
+      "background": "#fff07a",
+      "color": "#2b1d3f"
+    },
+    "textures": [
+      {
+        "name": "binder-paper",
+        "value": "radial-gradient(circle at 11px 11px, #f3dcea 1.6px, transparent 2px) / 22px 22px on #fffdfe"
+      },
+      {
+        "name": "desk",
+        "value": "radial-gradient(circle at 12px 12px, rgba(255,255,255,.85) 2.5px, transparent 3px) / 30px 30px on #ffe4f0"
+      },
+      {
+        "name": "ring-holes",
+        "value": "radial-gradient(circle, #ffe4f0 7px, rgba(43,29,63,.12) 7.5px, transparent 9px) / 100% 88px, offset 24px"
+      },
+      {
+        "name": "washi",
+        "value": "repeating-linear-gradient(45deg, a 0 7px, b 7px 14px), opacity .9"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main contact action (email me); deep pink pill with white text.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>email me</a>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:3px solid var(--ink);border-radius:999px;font:900 17px/1 'Zen Maru Gothic',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background-color .15s;background:var(--pink-deep);color:#fff;box-shadow:0 4px 10px -4px rgba(216,31,120,.7)}.ds-btn-primary:hover{background:#c2186a}.ds-btn-primary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-btn-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Résumé, LinkedIn and other secondary actions; white pill, lemon on hover.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">résumé</a>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:3px solid var(--ink);border-radius:999px;font:900 17px/1 'Zen Maru Gothic',system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background-color .15s;background:#fff;color:var(--ink)}.ds-btn-secondary:hover{background:var(--lemon)}.ds-btn-secondary:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-btn-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Project category filter; pressed state fills ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">all</button><button class=\"ds-chip\" aria-pressed=\"false\">Hackathon</button></div>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-chips{display:flex;gap:8px}.ds-chip{min-height:40px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);font:900 15px/1 'Zen Maru Gothic',system-ui,sans-serif;cursor:pointer;transition:background-color .15s}.ds-chip:hover{background:var(--lemon)}.ds-chip[aria-pressed=true]{background:var(--ink);color:#fff}.ds-chip:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}"
+    },
+    {
+      "name": "Page Title Sticker",
+      "kind": "custom",
+      "refersTo": "page-title-sticker",
+      "description": "Puffy label sticker that opens each binder page, with a handwritten aside.",
+      "html": "<div class=\"ds-title-row\"><h2 class=\"ds-title\">wins &amp; press</h2><p class=\"ds-aside\">awards, numbers and talks.</p></div>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-title-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;padding:16px}.ds-title{margin:0;display:inline-block;background:var(--lemon);color:var(--ink);border-radius:22px;padding:10px 20px 14px;font:400 44px/1.05 'Short Stack',system-ui,sans-serif;letter-spacing:-.01em;rotate:-2deg;box-shadow:0 0 0 5px #fff,inset 0 -5px 0 rgba(43,29,63,.14),inset 0 5px 8px rgba(255,255,255,.55),var(--sticker-lift)}.ds-aside{margin:0;max-width:46ch;font:400 19px/1.375 'Coming Soon',cursive;color:var(--ink-soft)}"
+    },
+    {
+      "name": "Index Tabs",
+      "kind": "nav",
+      "refersTo": "index-tab",
+      "description": "Vertical coloured tabs pinned to the binder edge; current tab is widest.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Binder pages\"><a class=\"ds-tab ds-pink\" aria-current=\"location\" href=\"#\">me</a><a class=\"ds-tab ds-cyan\" href=\"#\">work</a><a class=\"ds-tab ds-lilac\" href=\"#\">built</a><a class=\"ds-tab ds-lemon\" href=\"#\">wins</a><a class=\"ds-tab ds-mint\" href=\"#\">hi!</a></nav>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-tabs{display:flex;flex-direction:column;gap:6px;width:56px}.ds-tab{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;height:84px;width:46px;border-radius:0 14px 14px 0;font:900 16px/1 'Zen Maru Gothic',system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;color:var(--ink);box-shadow:2px 2px 6px -4px rgba(43,29,63,.4);transition:width .2s,box-shadow .2s}.ds-tab:hover{width:52px}.ds-tab[aria-current]{width:56px;box-shadow:3px 4px 10px -4px rgba(43,29,63,.5)}.ds-tab:focus-visible{outline:3px solid var(--ink);outline-offset:3px;}.ds-pink{background:var(--pink-deep);color:#fff}.ds-cyan{background:var(--cyan)}.ds-lilac{background:var(--lilac)}.ds-lemon{background:var(--lemon)}.ds-mint{background:var(--mint)}"
+    },
+    {
+      "name": "Role Sticker",
+      "kind": "card",
+      "refersTo": "sticker-paper",
+      "description": "A job as a white paper sticker held by a coloured puffy name label across its top edge.",
+      "html": "<div class=\"ds-role\"><h3 class=\"ds-role-label\">Microsoft <span>· 2022</span></h3><div class=\"ds-role-card\"><p class=\"ds-role-title\">Software Engineer Intern</p><p class=\"ds-role-meta\">Jun 2022 – Aug 2022 · internship</p><ul><li>Built internal tooling for the team.</li></ul></div></div>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-role{display:flex;flex-direction:column;align-items:flex-start;max-width:420px;padding:16px}.ds-role-label{position:relative;z-index:1;margin:0 0 -20px 16px;background:var(--pink-deep);color:#fff;border-radius:20px;padding:6px 16px 10px;font:900 18px/1.2 'Zen Maru Gothic',system-ui,sans-serif;rotate:-3deg;box-shadow:0 0 0 5px #fff,inset 0 -5px 0 rgba(43,29,63,.14),inset 0 5px 8px rgba(255,255,255,.55),var(--sticker-lift)}.ds-role-label span{font-weight:700}.ds-role-card{width:100%;box-sizing:border-box;background:#fff;border-radius:18px;padding:40px 24px 24px;rotate:-1.2deg;box-shadow:0 0 0 4px #fff,var(--sticker-shadow)}.ds-role-title{margin:0;font:900 17px/1.35 'Zen Maru Gothic',sans-serif}.ds-role-meta{margin:4px 0 0;font:700 15px/1.3 'Zen Maru Gothic',sans-serif;color:var(--muted)}.ds-role-card ul{margin:14px 0 0;padding:0;list-style:none;font:500 16px/1.55 'Zen Maru Gothic',sans-serif;color:var(--ink-soft)}.ds-role-card li{position:relative;padding-left:20px}.ds-role-card li::before{content:'';position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--pink)}"
+    },
+    {
+      "name": "Achievement Sticker",
+      "kind": "card",
+      "refersTo": "sticker-pink",
+      "description": "A number on a toned sticker; cuts vary between pill, rectangle and leaf.",
+      "html": "<div class=\"ds-wins\"><div class=\"ds-win ds-win-pill\"><p class=\"ds-stat\">18×</p><p class=\"ds-wt\">hackathon winner</p></div><div class=\"ds-win ds-win-pink\"><p class=\"ds-stat\">Top 50</p><p class=\"ds-wt\">MLH community member</p></div></div>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-wins{display:flex;gap:24px;padding:16px;flex-wrap:wrap}.ds-win{padding:20px;border-radius:22px;box-shadow:0 0 0 4px #fff,var(--sticker-shadow)}.ds-win-pill{background:var(--lemon);color:var(--ink);border-radius:999px;padding:20px 24px;rotate:-1.5deg;box-shadow:0 0 0 5px #fff,inset 0 -5px 0 rgba(43,29,63,.14),inset 0 5px 8px rgba(255,255,255,.55),var(--sticker-lift)}.ds-win-pink{background:var(--pink-deep);color:#fff;rotate:1.5deg}.ds-stat{margin:0;font:900 34px/1 'Zen Maru Gothic',sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.ds-wt{margin:6px 0 0;font:900 17px/1.2 'Zen Maru Gothic',sans-serif}"
+    },
+    {
+      "name": "Washi Tape",
+      "kind": "custom",
+      "description": "Decorative diagonal-stripe tape strip holding a sticker down; aria-hidden.",
+      "html": "<div class=\"ds-taped\"><span class=\"ds-washi\" aria-hidden=\"true\"></span><p>a taped note on binder paper</p></div>",
+      "css": ":host{--ink:#2b1d3f;--ink-soft:#4a3a5f;--muted:#5c4a72;--paper:#fffdfe;--paper-dot:#f3dcea;--pink:#ff4fa3;--pink-deep:#d81f78;--cyan:#38c6ee;--lemon:#fff07a;--lilac:#c7a6ff;--mint:#b9f2dc;--sticker-shadow:0 1px 0 rgba(43,29,63,.06),0 6px 14px -6px rgba(43,29,63,.35);--sticker-lift:0 2px 0 rgba(43,29,63,.06),0 14px 24px -10px rgba(43,29,63,.4);font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN',system-ui,sans-serif;color:var(--ink)}.ds-taped{position:relative;margin:24px;background:#fff;border-radius:18px;padding:28px 24px 20px;box-shadow:0 0 0 4px #fff,var(--sticker-shadow);font:500 17px/1.7 'Zen Maru Gothic',sans-serif;color:var(--ink-soft)}.ds-taped p{margin:0}.ds-washi{position:absolute;top:-12px;left:32px;width:84px;height:22px;rotate:-6deg;opacity:.9;background-image:repeating-linear-gradient(45deg,#ffb3d6 0 7px,#ffe0ef 7px 14px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sticker Binder",
+    "overview": "The portfolio is Isabel's own kawaii sticker binder. One long sheet of dotted white binder paper lies on a blush desk; ring holes run down its left edge and coloured index tabs (me · work · built · wins · hi!) are pinned to its right edge. Every fact a recruiter should keep is a sticker with plain words on it: her name, her role, each job, each project, each number. Decoration (washi tape, sparkles, a star) holds things down and fills corners; it never carries information.\n\nPlay frames the evidence and never hides it. Stickers tilt by a degree or two so the sheet reads hand-placed, but the words on them stay level enough to scan in thirty seconds on a phone. Colour comes from five purikura sticker tones (hot pink, cyan, lemon, lilac, mint, with peach as a sixth) on white paper, and all text is a deep plum ink. The world rejects both the generic white PM portfolio and the costume-first \"isaOS\" desktop it replaces, which hid her evidence behind windows.\n\nThe one signature interaction is the peel: her photo sticker has a lifted corner, and peeling it back reveals a fun fact written on the backing paper.",
+    "keyCharacteristics": [
+      "Dotted binder paper over a dotted blush desk; ring holes left, index tabs right.",
+      "Every piece of content is a sticker with a white die-cut edge and a soft lifted shadow.",
+      "Puffy stickers (glossy top, pressed rim) for names and page titles; flat stickers for content.",
+      "Small clamped tilts (never past 3°) on stickers; washi tape strips at freer angles.",
+      "Rounded Japanese gothic in black weight for claims; a handwritten face for the name and notes.",
+      "Plum ink on every light tone; white only on deep pink."
+    ],
+    "rules": [
+      {
+        "name": "The White-On-Deep Rule",
+        "body": "White text sits only on Deep Pink (#d81f78, 4.79:1) or Pressed Pink. Never on Hot Pink (#ff4fa3, 3.04:1). The \"pink\" sticker tone is Deep Pink for exactly this reason.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Every light tone (cyan, lemon, lilac, mint, peach, washes, paper) carries Ink #2b1d3f (7.6:1 on lilac and cyan, 12:1 and up on the rest). On Lilac use Ink, never Muted Plum (3.86:1 fails); Muted Plum belongs on white and wash surfaces only.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Claim Rule",
+        "body": "Facts (role, degree, dates, numbers, outcomes) are set in Zen Maru Gothic. Coming Soon is for her name and for asides only, and Short Stack for headings; never set a fact a recruiter must read in the hand face.",
+        "section": "typography"
+      },
+      {
+        "name": "The 68ch Rule",
+        "body": "Long-form prose holds a measure of about 68ch (case-study prose and captions at 68ch, the about note at 64ch); section intros run 46–60ch.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cut Edge Rule",
+        "body": "Every sticker has a white die-cut edge (4px, 5px when puffy). A coloured box without the white edge is not part of this world.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every fact a recruiter needs on a sticker in plain Zen Maru Gothic words.",
+      "Do give every sticker its white die-cut edge (4px, 5px puffy).",
+      "Do keep sticker tilt within ±3° (the Sticker component clamps it); content stickers sit at ±0.5–1.5°.",
+      "Do use Ink #2b1d3f on cyan, lemon, lilac, mint, peach and paper.",
+      "Do use white text only on Deep Pink #d81f78 (4.79:1) or Pressed Pink #c2186a.",
+      "Do hold long-form prose at about 68ch.",
+      "Do vary cuts, spans and offsets so sheets never read as a uniform card grid.",
+      "Do honour `prefers-reduced-motion`: the global reset stops all animation and transitions, and the peel becomes a static swap."
+    ],
+    "donts": [
+      "Don't put white text on Hot Pink #ff4fa3 (3.04:1).",
+      "Don't use Muted Plum on Lilac (3.86:1); use Ink.",
+      "Don't add eyebrows or kickers (small uppercase tracked labels above headings); a title sticker is the heading.",
+      "Don't nest cards: a sticker may hold a chip or an image, never another content sticker.",
+      "Don't tilt a sticker past 3°, or set a fact in Coming Soon.",
+      "Don't treat the `.puffy` inset rim as a side-tab stripe or \"fix\" it; it is the sticker's pressed rim and the detector ignore is deliberate.",
+      "Don't fall back to the old isaOS desktop costume (windows, title bars, OS chrome) or a plain white PM template."
+    ]
+  }
+}

@@ -13,10 +13,18 @@ export type Project = {
   // Optional case study page on this site, e.g. '/projects/screen-sage'
   caseStudyUrl?: string;
   stack: string[];
-  // Position in the homepage's featured accordion; unset projects only appear in the full folder
+  // Optional App Store or other store link, shown beside projectUrl
+  storeUrl?: string;
+  // Product page on screenseiji.com
+  productPageUrl?: string;
+  // Versions shown as v1/v2/v3 links instead of projectUrl; a version without a url shows its note as a tooltip
+  versions?: { label: string; url?: string; note?: string }[];
+  // Isabel's part in the project and one real, checkable result. Leave unset rather than guess.
+  role?: string;
+  result?: string;
+  // Position among the featured stickers; unset projects appear in the full list only
   featuredOrder?: number;
-  // Backdrop behind the accordion preview, and how the preview fits it
-  previewBg?: string;
+  // How the cover image fits its sticker frame
   previewFit?: 'cover' | 'contain';
 };
 
@@ -28,8 +36,9 @@ export const projects: Project[] = [
     imageUrl: '/images/projects/lumenwright.jpg',
     videoUrl: '/videos/lumenwright-devlog01.mp4',
     projectUrl: 'https://lumenwright-nu.vercel.app/',
-    featuredOrder: 1,
-    previewBg: 'hsl(240, 40%, 14%)',
+    productPageUrl: 'https://www.screenseiji.com/apps/lumenwright',
+    role: 'Solo: product, design and engineering',
+    featuredOrder: 3,
     previewFit: 'contain',
     stack: ['TypeScript', 'WebXR', 'Immersive Web SDK', 'Three.js']
   },
@@ -38,10 +47,11 @@ export const projects: Project[] = [
     categories: ['Featured', 'Business & Finance'],
     description: 'One-person studio site selling tarot readings, apps and client websites from one front door',
     imageUrl: '/images/projects/screen-sage.jpg',
-    projectUrl: 'https://screenseiji.vercel.app/',
+    projectUrl: 'https://www.screenseiji.com/',
     caseStudyUrl: '/projects/screen-sage',
-    featuredOrder: 2,
-    previewBg: 'hsl(330, 70%, 92%)',
+    role: 'Solo: product, design, engineering and copy',
+    result: 'Live at screenseiji.com, with Stripe checkout and a custom booking calendar',
+    featuredOrder: 1,
     previewFit: 'cover',
     stack: ['Next', 'Vercel', 'Stripe', 'Google Analytics']
   },
@@ -51,9 +61,10 @@ export const projects: Project[] = [
     description: 'Mixed-reality tarot for self-reflection, read on your real table',
     imageUrl: '/images/projects/carta-luna.png',
     projectUrl: 'https://cartaluna-mr.vercel.app/',
+    productPageUrl: 'https://www.screenseiji.com/apps/cartaluna',
     repoUrl: 'https://github.com/astrayama/arcana-mr',
-    featuredOrder: 3,
-    previewBg: 'hsl(330, 70%, 92%)',
+    role: 'Solo: product, design and engineering',
+    featuredOrder: 4,
     previewFit: 'cover',
     stack: ['TypeScript', 'WebXR', 'Immersive Web SDK', 'Three.js']
   },
@@ -71,8 +82,10 @@ export const projects: Project[] = [
     description: 'A tarot journal in iOS',
     imageUrl: '/images/projects/arcana.png',
     projectUrl: 'https://testflight.apple.com/join/FZTcG7YT',
-    featuredOrder: 6,
-    previewBg: 'hsl(262, 32%, 24%)',
+    productPageUrl: 'https://www.screenseiji.com/apps/arcana',
+    result: 'Public TestFlight beta since Oct 2026',
+    role: 'Solo: product, design and engineering',
+    featuredOrder: 5,
     previewFit: 'cover',
     stack: ['Swift']
   },
@@ -82,18 +95,26 @@ export const projects: Project[] = [
     description: 'Journal insights and visualizations',
     imageUrl: '/images/projects/yggdrasil.jpg',
     projectUrl: 'https://yggdrasil-dev-168739896450.us-central1.run.app/',
-    featuredOrder: 4,
-    previewBg: 'hsl(35, 80%, 95%)',
+    versions: [
+      { label: 'v1', url: 'https://yggdrasil-journal.lovable.app/' },
+      { label: 'v2', url: 'https://yggdrasil-dev-168739896450.us-central1.run.app/' },
+      { label: 'v3', note: 'Coming to iOS and Android' },
+    ],
+    featuredOrder: 6,
     previewFit: 'contain',
     stack: ['Next', 'TypeScript', 'Google AI Studio', 'Supabase', 'Google Cloud Run']
   },
   {
     title: 'Anicca',
-    categories: ['Healthcare', 'AI/ML'],
-    description: 'A gentle mood and energy tracker that maps emotions to seven chakras',
+    categories: ['Featured', 'Mobile', 'Healthcare'],
+    description: 'An iPhone mood and energy journal that maps each check-in to one of seven chakras',
     imageUrl: '/images/projects/anicca.jpg',
-    projectUrl: 'https://anicca.lovable.app/',
-    stack: ['React', 'TypeScript', 'Supabase', 'Tailwind CSS']
+    projectUrl: 'https://apps.apple.com/us/app/anicca-chakra-tracker/id6832098125',
+    productPageUrl: 'https://www.screenseiji.com/apps/anicca',
+    role: 'Solo: designed, built and shipped',
+    result: 'On the App Store since Nov 2026',
+    featuredOrder: 2,
+    stack: []
   },
   {
     title: 'Polvo Planner',
@@ -109,8 +130,6 @@ export const projects: Project[] = [
     description: 'Get an outfit recommendation based on your skin tone!',
     imageUrl: '/images/projects/colorfit.png',
     projectUrl: 'https://devpost.com/software/colorfit',
-    featuredOrder: 5,
-    previewBg: 'hsl(210, 70%, 92%)',
     previewFit: 'cover',
     stack: ['Python', 'OpenCV', 'Cohere', 'Flask', 'Next.js']
   },

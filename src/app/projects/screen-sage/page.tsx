@@ -1,25 +1,28 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import OSWindow from '@/components/ui/OSWindow';
-import { Eyebrow, HandAccent } from '@/components/ui/SectionHeading';
+import { ArrowLeft, ArrowUpRight, FileText, Mail } from 'lucide-react';
 import type { Tint } from '@/data/profile';
-import { cn } from '@/lib/utils';
+import { links } from '@/data/profile';
+import Binder from '@/components/binder/Binder';
+import CopyEmail from '@/components/binder/CopyEmail';
+import { buttonStyles } from '@/components/binder/Buttons';
+import { Deco, Sparkle, Sticker, Washi } from '@/components/binder/Sticker';
 import {
   CaseStudyFigure,
   CaseStudySection,
   CaseStudySubheading,
   CaseStudyTable,
-  CaseStudyWindow,
   FactList,
+  Prose,
   Swatch,
 } from '@/components/case-study/CaseStudyBlocks';
 
-const LIVE_URL = 'https://screenseiji.vercel.app/';
+const LIVE_URL = 'https://www.screenseiji.com/';
 const IMG = '/images/case-studies/screen-sage';
 
 const description =
-  'Screen Sage Studios is a one-person studio that sells tarot readings, ships seven indie apps and takes on client websites. A case study of screenseiji.vercel.app, the front door for all of it.';
+  'Screen Sage Studios is a one-person studio that sells tarot readings, ships seven indie apps and takes on client websites. A case study of screenseiji.com, the front door for all of it.';
 
 export const metadata: Metadata = {
   title: 'Screen Sage Studios · Case Study | Isabel Abonitalla',
@@ -40,28 +43,24 @@ export const metadata: Metadata = {
   },
 };
 
-const pill = 'inline-flex min-h-[46px] items-center gap-2 rounded-full px-5 font-extrabold whitespace-nowrap no-underline';
-const primaryPill = cn(pill, 'bg-ink text-on-ink shadow-accent');
-const secondaryPill = cn(pill, 'border-2 border-edge-soft bg-window text-ink transition-colors hover:border-edge');
-const textLink =
-  'font-extrabold text-[hsl(270,45%,40%)] underline underline-offset-4 hover:text-accent dark:text-[hsl(270,60%,82%)]';
+const textLink = 'font-black text-ink underline decoration-pink decoration-2 underline-offset-4 hover:decoration-ink';
 
 const chips: { label: string; tint: Tint }[] = [
   { label: 'solo founder', tint: 'lilac' },
-  { label: 'Next.js on Vercel', tint: 'pink' },
-  { label: 'Stripe Checkout', tint: 'blue' },
-  { label: 'native booking calendar', tint: 'yellow' },
+  { label: 'Next.js on Vercel', tint: 'mint' },
+  { label: 'Stripe Checkout', tint: 'cyan' },
+  { label: 'native booking calendar', tint: 'lemon' },
 ];
 
 const sections = [
-  { id: 'at-a-glance', label: 'glance.txt' },
-  { id: 'brief', label: 'brief.txt' },
-  { id: 'four-doors', label: 'four-doors/' },
-  { id: 'design-system', label: 'design.sys' },
-  { id: 'deep-dives', label: 'features/' },
-  { id: 'thought-process', label: 'decisions.log' },
-  { id: 'under-the-hood', label: 'stack.json' },
-  { id: 'outcomes', label: 'next.md' },
+  { id: 'at-a-glance', label: 'At a glance' },
+  { id: 'brief', label: 'The brief' },
+  { id: 'four-doors', label: 'Four doors' },
+  { id: 'design-system', label: 'Design system' },
+  { id: 'deep-dives', label: 'Features' },
+  { id: 'thought-process', label: 'Decisions' },
+  { id: 'under-the-hood', label: 'How it’s built' },
+  { id: 'outcomes', label: 'Results and what’s next' },
 ];
 
 const dayPalette = [
@@ -84,7 +83,7 @@ const facts: [string, ReactNode][] = [
   [
     'LIVE',
     <a key="live" href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
-      screenseiji.vercel.app ↗
+      screenseiji.com ↗
     </a>,
   ],
   ['STACK', 'Next.js (App Router) on Vercel, Stripe Checkout, custom booking calendar, email-backed forms, Google Analytics'],
@@ -181,81 +180,88 @@ const layerRows = [
 
 export default function ScreenSageCaseStudy() {
   return (
-    <main className="relative z-10 min-h-screen w-full pb-12">
-      <article className="mx-auto flex w-full max-w-[1008px] flex-col gap-[72px] px-4 pt-6 pb-[72px] sm:px-6 lg:pt-11">
+    <Binder home={false}>
+      <main id="main">
+      <article className="mx-auto flex w-full min-w-0 max-w-[980px] flex-col gap-16 pt-6 pb-16 sm:gap-20 sm:pt-12">
         {/* Header */}
-        <header className="flex flex-col gap-7">
+        <header className="relative flex flex-col gap-7">
           <Link
-            href="/#projects"
-            className="self-start font-mono text-[13px] tracking-[0.1em] text-muted no-underline hover:text-accent"
+            href="/#page-built"
+            className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-full border-2 border-ink bg-white px-4 text-[15px] font-black text-ink no-underline hover:bg-lemon"
           >
-            ← back to projects/
+            <ArrowLeft className="size-4" aria-hidden="true" />
+            back to the binder
           </Link>
 
-          <OSWindow title="screen-sage.case" size="lg">
-            <div className="dot-grid flex flex-col gap-5 px-5 py-7 sm:px-9 sm:py-9">
-              <p className="m-0 font-mono text-[13px] tracking-[0.3em] text-muted">CASE STUDY · 2026</p>
-              <h1 className="m-0 font-mono text-[clamp(38px,5.6vw,72px)] leading-[0.98] font-normal">
-                Screen Sage <HandAccent>Studios</HandAccent>
-              </h1>
-              <p className="m-0 font-mono text-[clamp(20px,2.3vw,28px)] leading-snug text-accent">
-                where spirituality, science and story collide.
-              </p>
-              <p className="m-0 max-w-[62ch] text-lg leading-[1.65] text-ink-soft">
-                A one-person studio site that sells readings, ships apps and takes client work from a single pink,
-                cloud-soft front door.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {chips.map((chip) => (
-                  <span
-                    key={chip.label}
-                    className="rounded-full border-2 bg-window px-3 py-[5px] text-[13px] font-extrabold"
-                    style={{ borderColor: `var(--tint-${chip.tint})` }}
-                  >
-                    {chip.label}
-                  </span>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={primaryPill}>
-                  visit live site ↗
-                </a>
-                <Link href="/#projects" className={secondaryPill}>
-                  all projects
-                </Link>
-              </div>
+          <div className="flex flex-col items-start gap-5">
+            <p className="m-0 text-[16px] font-bold text-muted">A case study by Isabel Abonitalla · 2026</p>
+            <h1 className="m-0 flex flex-col items-start gap-3 font-hand font-normal">
+              <Sticker as="span" tone="pink" tilt={-2} puffy className="rounded-[24px] px-5 pt-2 pb-3 text-[clamp(44px,8.5vw,92px)] leading-[1.05]">
+                Screen Sage
+              </Sticker>
+              <Sticker as="span" tone="lilac" tilt={2} puffy className="ml-4 rounded-[24px] px-5 pt-2 pb-3 text-[clamp(40px,7.5vw,80px)] leading-[1.05] sm:ml-10">
+                Studios
+              </Sticker>
+            </h1>
+            <Sparkle className="top-16 right-4 hidden size-10 text-lemon sm:block" />
+            <Deco shape="cloud" face className="top-28 right-16 hidden size-20 lg:block" />
+            <Deco shape="flower" className="top-48 right-44 hidden size-10 lg:block" />
+            <p className="m-0 mt-2 max-w-[60ch] text-[19px] leading-[1.6] font-bold text-ink sm:text-[21px]">
+              A one-person studio site that sells readings, ships apps and takes client work from a single pink,
+              cloud-soft front door. I designed, built and wrote all of it.
+            </p>
+            <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
+              {chips.map((chip, i) => (
+                <Sticker key={chip.label} as="li" tone={chip.tint} tilt={i % 2 ? 1 : -1} className="rounded-full px-3 py-1 text-[15px] font-black">
+                  {chip.label}
+                </Sticker>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={buttonStyles.primary}>
+                visit the live site
+                <ArrowUpRight className="size-5" aria-hidden="true" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+              <a href="#contact" className={buttonStyles.secondary}>
+                <Mail className="size-5" aria-hidden="true" />
+                contact Isabel
+              </a>
             </div>
-          </OSWindow>
+          </div>
 
           <CaseStudyFigure
             src={`${IMG}/01-hero.jpg`}
-            file="01-hero.png"
             preload
+            tilt={-0.5}
             alt="Case study cover: the Screen Sage home page in a browser frame, with the flower-of-life hero, the tagline “You belong here, fellow seeker.” and four cards for Watch, Practice, Reflect and Build, beside notes on the stack and the hero concept."
             caption="Screen Sage Studios: where spirituality, science and story collide. One front door for readings, apps and client work."
           />
 
-          <nav aria-label="Case study sections" className="flex flex-wrap gap-2">
-            {sections.map((section) => (
-              <a
-                key={section.id}
-                href={`#${section.id}`}
-                className="inline-flex min-h-10 items-center rounded-full border-2 border-edge-soft bg-window px-3.5 font-mono text-[13px] text-ink no-underline shadow-[0_2px_0_hsla(240,30%,20%,0.12)] transition-colors hover:border-edge"
-              >
-                {section.label}
-              </a>
-            ))}
+          <nav aria-label="Case study sections">
+            <ol className="m-0 flex list-none flex-wrap gap-2 p-0">
+              {sections.map((section) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-ink bg-white px-3.5 text-[15px] font-black text-ink no-underline hover:bg-lemon"
+                  >
+                    {section.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
           </nav>
         </header>
 
         {/* At a glance */}
-        <CaseStudySection id="at-a-glance" eyebrow="GLANCE.TXT" title="at a" accent="glance">
-          <CaseStudyWindow file="glance.txt">
+        <CaseStudySection id="at-a-glance" step={1} title="At a glance">
+          <Prose>
             <p className="m-0">
               Screen Sage Studios is a one-person studio that sells tarot readings, ships seven indie apps and takes on
               client websites.{' '}
               <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={textLink}>
-                screenseiji.vercel.app
+                screenseiji.com
               </a>{' '}
               is the front door for all of it: one pink, cloud-soft page that sorts four very different audiences in a
               single glance, then hands each one a real product with a real price.
@@ -265,14 +271,14 @@ export default function ScreenSageCaseStudy() {
               portfolio piece, pointing at the native booking calendar, Stripe checkout and email forms a client could
               buy.
             </p>
-          </CaseStudyWindow>
+          </Prose>
         </CaseStudySection>
 
         {/* The brief */}
-        <CaseStudySection id="brief" eyebrow="BRIEF.TXT" title="the" accent="brief">
+        <CaseStudySection id="brief" step={2} title="The brief">
           <div className="flex flex-wrap items-start gap-6">
             <div className="min-w-0 flex-[1_1_420px]">
-              <CaseStudyWindow file="brief.txt">
+              <Prose>
                 <p className="m-0">
                   One person, four businesses, one URL. Screen Sage grew out of an earlier channel (Omniversal Seeker
                   and the Seeker’s Soliloquy podcast) into a studio with video essays, paid tarot readings, a growing
@@ -286,19 +292,20 @@ export default function ScreenSageCaseStudy() {
                   Buddhism, quantum physics, VR) that could easily read as either too mystical to trust with money or
                   too technical to feel like a sanctuary. The site had to be warm and credible at the same time.
                 </p>
-              </CaseStudyWindow>
+              </Prose>
             </div>
             <div className="min-w-0 flex-[1_1_320px]">
-              <OSWindow title="studio.ini" variant="pink" bodyClassName="px-5 pt-2 pb-4">
+              <Sticker tone="paper" tilt={1} className="relative px-5 pt-3 pb-4">
+                <Washi tone="cyan" pattern="grid" className="-top-3 right-8 rotate-6" />
                 <FactList facts={facts} />
-              </OSWindow>
+              </Sticker>
             </div>
           </div>
         </CaseStudySection>
 
         {/* Information architecture */}
-        <CaseStudySection id="four-doors" eyebrow="INFORMATION ARCHITECTURE" title="four doors, one" accent="visitor">
-          <CaseStudyWindow file="four-doors.md">
+        <CaseStudySection id="four-doors" step={3} title="Four doors, one visitor">
+          <Prose>
             <p className="m-0">
               The whole site is organized around four verbs that sit directly under the hero: Watch, Practice, Reflect,
               Build. Each card carries a tiny badge that is really the pricing model (Free, In beta, From $10, For
@@ -309,16 +316,15 @@ export default function ScreenSageCaseStudy() {
               headers={['Visitor', 'Arrives wanting', 'Has to leave with']}
               rows={visitorRows}
             />
-          </CaseStudyWindow>
+          </Prose>
 
           <CaseStudyFigure
             src={`${IMG}/02-four-doors.jpg`}
-            file="02-four-doors.png"
             alt="Close-up of the four home page cards, Watch (free), Practice (in beta), Reflect (from $10) and Build (for business), with a note under each on its audience and business model."
             caption="Four doors, one visitor. Watch, Practice, Reflect, Build, each badged with its pricing model."
           />
 
-          <CaseStudyWindow file="doors.md">
+          <Prose>
             <CaseStudyTable
               caption="The four doors: home section, dedicated page and business model"
               headers={['Door', 'Section on home', 'Dedicated page', 'Business model']}
@@ -335,12 +341,12 @@ export default function ScreenSageCaseStudy() {
               which doubles as the “now building” teaser on the home page. The Sanctum is a key-gated door in the footer
               for developer links and private resources, a small wink that fits the brand without cluttering navigation.
             </p>
-          </CaseStudyWindow>
+          </Prose>
         </CaseStudySection>
 
         {/* Design system */}
-        <CaseStudySection id="design-system" eyebrow="DESIGN SYSTEM" title="one system, two" accent="moods">
-          <CaseStudyWindow file="design.sys">
+        <CaseStudySection id="design-system" step={4} title="One system, two moods">
+          <Prose>
             <p className="m-0">
               The visual language is a sanctuary first and a storefront second. A blush-to-lilac gradient, a faint
               flower-of-life lattice behind the hero, floating hearts, sparkles and soft cloud banks at the bottom of
@@ -363,15 +369,15 @@ export default function ScreenSageCaseStudy() {
               starfield, deep plum glows, lavender text and gilt accents, with Rider-Waite-Smith card art. The two moods
               share the same type stack and spacing, which is what keeps them reading as one studio.
             </p>
-            <div className="grid grid-cols-1 gap-5 rounded-xl border-2 border-window-line bg-window-alt p-5 text-sm font-extrabold sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 rounded-[16px] border-2 border-[#ead6e3] bg-white p-5 text-[15px] font-black sm:grid-cols-2">
               <div className="flex flex-col gap-2.5">
-                <p className="m-0 font-mono text-xs font-normal tracking-[0.1em] text-muted">DAY PALETTE</p>
+                <p className="m-0 text-[14px] font-black text-muted">Day palette</p>
                 {dayPalette.map((swatch) => (
                   <Swatch key={swatch.color} {...swatch} />
                 ))}
               </div>
               <div className="flex flex-col gap-2.5">
-                <p className="m-0 font-mono text-xs font-normal tracking-[0.1em] text-muted">NIGHT PALETTE · ARCANA</p>
+                <p className="m-0 text-[14px] font-black text-muted">Night palette (Arcana)</p>
                 {nightPalette.map((swatch) => (
                   <Swatch key={swatch.color} {...swatch} />
                 ))}
@@ -391,25 +397,23 @@ export default function ScreenSageCaseStudy() {
               WebXR), eyebrow labels, numbered “How it works” steps, pricing cards with a check-list, and a single modal
               shell used for both booking and the project form.
             </p>
-          </CaseStudyWindow>
+          </Prose>
 
           <CaseStudyFigure
             src={`${IMG}/08-design-system.jpg`}
-            file="08-design-system.png"
             alt="Design system board: Cormorant Garamond, Nunito Sans and Josefin Sans specimens, day and night color palettes with hex codes, button and pill components, the dark Arcana page and the accessibility panel."
             caption="One system, two moods: type, day and night palettes, components, accessibility panel."
           />
           <CaseStudyFigure
             src={`${IMG}/07-mobile.jpg`}
-            file="07-mobile.png"
             alt="Three phone screens: the home hero with the four doors in a 2×2 grid, stacked tarot pricing cards, and the open menu sheet over the Arcana app card."
             caption="Mobile-first: the 2×2 hero grid, stacked pricing cards and the menu sheet."
           />
         </CaseStudySection>
 
         {/* Feature deep dives */}
-        <CaseStudySection id="deep-dives" eyebrow="FEATURE DEEP DIVES" title="built, not bolted" accent="on">
-          <CaseStudyWindow file="tarot.md">
+        <CaseStudySection id="deep-dives" step={5} title="Built, not bolted on">
+          <Prose>
             <CaseStudySubheading>Tarot commerce and the native booking calendar</CaseStudySubheading>
             <p className="m-0">
               The tarot page turns a fuzzy service into three products. Written reading, $10 per spread of 3 to 7
@@ -430,22 +434,20 @@ export default function ScreenSageCaseStudy() {
               the FAQ on the page explains the difference between a live VR reading with Isa and reading for yourself in
               Carta Luna.
             </p>
-          </CaseStudyWindow>
+          </Prose>
 
           <CaseStudyFigure
             src={`${IMG}/03-tarot-commerce.jpg`}
-            file="03-tarot-commerce.png"
             alt="The tarot page with three pricing cards for written ($10), recorded video ($18) and live ($25–50) readings, next to the open Book a live reading panel."
             caption="Three priced tarot products, with the live booking panel one click away."
           />
           <CaseStudyFigure
             src={`${IMG}/04-booking-flow.jpg`}
-            file="04-booking-flow.png"
             alt="The Book a live reading panel: format buttons for voice call, video call and VR, length options priced $25, $35 and $50, day chips, a grid of 30-minute slots in the visitor’s timezone, and name and email fields."
             caption="A native booking calendar: format, length, timezone-aware slots, owner confirmation, honeypot anti-spam."
           />
 
-          <CaseStudyWindow file="apps.md">
+          <Prose>
             <CaseStudySubheading>The App Universe</CaseStudySubheading>
             <p className="m-0">
               Seven apps, each named for the concept it embodies, each tagged with a real platform and a real stage.
@@ -455,16 +457,15 @@ export default function ScreenSageCaseStudy() {
               rather than hidden, which sets expectations and still shows range. Arcana gets a full product page with
               App Store style feature sections, support and privacy routes, and its own dark theme.
             </p>
-          </CaseStudyWindow>
+          </Prose>
 
           <CaseStudyFigure
             src={`${IMG}/05-app-universe.jpg`}
-            file="05-app-universe.png"
             alt="The Practice section with four app cards, Yggdrasil, Arcana, Carta Luna and Lumenwright, each with a platform badge and a call to action, above a See all seven apps button."
             caption="Seven tools, one philosophy. Honest platform and stage badges on every app."
           />
 
-          <CaseStudyWindow file="side-quests.md">
+          <Prose>
             <CaseStudySubheading>Side Quests and the build-log calendar</CaseStudySubheading>
             <p className="m-0">
               A public quest log reframes work in progress as a game. A main quest (Graduation Sprint, target Nov 3,
@@ -474,16 +475,15 @@ export default function ScreenSageCaseStudy() {
               colour-coded tile per project, so the owner’s real cadence across seven projects is visible without a
               status meeting.
             </p>
-          </CaseStudyWindow>
+          </Prose>
 
           <CaseStudyFigure
             src={`${IMG}/06-quest-log.jpg`}
-            file="06-quest-log.png"
             alt="Two browser windows of the Side Quests page: quest cards for Lumenwright, Carta Luna, Heed and Arcana with latest logs and next milestones, and the Log tab’s October 2026 calendar filled with colour-coded project tiles."
             caption="The quest log and its build-log calendar: building in public across seven projects."
           />
 
-          <CaseStudyWindow file="websites.md">
+          <Prose>
             <CaseStudySubheading>The websites studio and project form</CaseStudySubheading>
             <p className="m-0">
               The Build door sells three tiers (landing page, business website, custom features) and a flat promise that
@@ -501,33 +501,33 @@ export default function ScreenSageCaseStudy() {
               and Contact. The footer and the Find Me section link every channel under one handle, @screenseiji, across
               YouTube, TikTok, Instagram, Threads, X, Discord, Spotify, Apple Podcasts, Gumroad and Ko-fi.
             </p>
-          </CaseStudyWindow>
+          </Prose>
         </CaseStudySection>
 
         {/* Thought process */}
-        <CaseStudySection id="thought-process" eyebrow="THOUGHT PROCESS" title="the decisions that" accent="shaped it">
-          <CaseStudyWindow file="decisions.log">
+        <CaseStudySection id="thought-process" step={6} title="The decisions that shaped it">
+          <Prose>
             <ol className="m-0 flex list-none flex-col gap-5 p-0">
               {decisions.map((decision, i) => (
                 <li
                   key={decision.title}
-                  className="flex gap-4 border-b border-dashed border-tint-lilac pb-5 last:border-b-0 last:pb-0"
+                  className="flex gap-4 border-b-2 border-dashed border-[#f0d9e6] pb-5 last:border-b-0 last:pb-0"
                 >
-                  <span aria-hidden="true" className="w-7 flex-none pt-0.5 font-mono text-[15px] text-accent">
-                    {String(i + 1).padStart(2, '0')}
+                  <span aria-hidden="true" className="w-7 flex-none pt-0.5 text-[17px] font-black text-pink-deep tabular-nums">
+                    {i + 1}
                   </span>
                   <p className="m-0">
-                    <strong className="font-extrabold text-ink">{decision.title}</strong> {decision.body}
+                    <strong className="font-black text-ink">{decision.title}</strong> {decision.body}
                   </p>
                 </li>
               ))}
             </ol>
-          </CaseStudyWindow>
+          </Prose>
         </CaseStudySection>
 
         {/* Under the hood */}
-        <CaseStudySection id="under-the-hood" eyebrow="UNDER THE HOOD" title="how it's" accent="built">
-          <CaseStudyWindow file="stack.json">
+        <CaseStudySection id="under-the-hood" step={7} title="How it’s built">
+          <Prose>
             <CaseStudyTable
               caption="Each layer of the site, what is there and the evidence on the live site"
               headers={['Layer', 'What is there', 'Evidence on the live site']}
@@ -539,12 +539,12 @@ export default function ScreenSageCaseStudy() {
               simpler than two-way calendar sync and fails gracefully. The cost is one manual confirmation per booking,
               which at this volume is the right trade.
             </p>
-          </CaseStudyWindow>
+          </Prose>
         </CaseStudySection>
 
         {/* Outcomes */}
-        <CaseStudySection id="outcomes" eyebrow="OUTCOMES" title="what's" accent="next">
-          <CaseStudyWindow file="next.md">
+        <CaseStudySection id="outcomes" step={8} title="Results so far, and what’s next">
+          <Prose>
             <p className="m-0">
               What the site has already done is visible on the site itself. Arcana went to public TestFlight on Oct 6,
               2026 with the App Store launch as the next milestone. Carta Luna shipped a new welcome flow on Oct 11 and is
@@ -557,22 +557,40 @@ export default function ScreenSageCaseStudy() {
               App Store, the Gumroad store adds the Tarot Spread Reference Guide and a wallpaper pack, and the print shop
               reopens.
             </p>
-          </CaseStudyWindow>
+          </Prose>
         </CaseStudySection>
 
-        {/* Footer CTA */}
-        <footer className="flex flex-col items-center gap-4 text-center">
-          <Eyebrow className="mb-0">END OF FILE</Eyebrow>
-          <div className="flex flex-wrap justify-center gap-2.5">
-            <a href={LIVE_URL} target="_blank" rel="noopener noreferrer" className={primaryPill}>
-              visit screenseiji.vercel.app ↗
-            </a>
-            <Link href="/#projects" className={secondaryPill}>
-              ← back to projects
-            </Link>
-          </div>
-        </footer>
+        {/* Contact */}
+        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-6">
+          <Sticker tone="paper" tilt={-0.5} className="relative flex flex-col gap-5 p-6 sm:p-9">
+            <Washi tone="pink" pattern="dots" className="-top-3 left-10 -rotate-3" />
+            <Washi tone="mint" pattern="scallop" className="-top-3 right-10 rotate-6" />
+            <Deco shape="heart" face className="-right-4 -bottom-5 size-12 rotate-12" />
+            <h2 id="contact-title" className="m-0 text-[clamp(26px,4.4vw,40px)] leading-[1.1] font-black">
+              Like how I think? Let&apos;s talk.
+            </h2>
+            <p className="m-0 max-w-[56ch] text-[17px] leading-[1.65] text-ink-soft sm:text-lg">
+              I&apos;m a new-grad product manager who builds what she specs, open to PM and product engineer roles.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a href={links.email} className={buttonStyles.primary}>
+                <Mail className="size-5" aria-hidden="true" />
+                email me
+              </a>
+              <a href={links.resume} target="_blank" rel="noopener noreferrer" className={buttonStyles.secondary}>
+                <FileText className="size-5" aria-hidden="true" />
+                résumé <span className="sr-only">(PDF, opens in a new tab)</span>
+              </a>
+              <Link href="/" className={buttonStyles.secondary}>
+                <ArrowLeft className="size-5" aria-hidden="true" />
+                back to the binder
+              </Link>
+            </div>
+            <CopyEmail className="text-[16px] text-ink-soft" />
+          </Sticker>
+        </section>
       </article>
-    </main>
+      </main>
+    </Binder>
   );
 }

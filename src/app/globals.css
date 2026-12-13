@@ -1,275 +1,203 @@
 @import "tailwindcss";
-@config "../../tailwind.config.ts";
 
-/* `dark:` follows the theme toggle (data-theme on <html>), not the OS setting */
-@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
-
+/* Sticker binder: hot pink, cyan, lemon, lilac and mint stickers on dotted binder paper */
 :root {
-  /* Kawaii OS palette (light) */
-  --ink: hsl(240, 30%, 20%);
-  --ink-soft: hsl(240, 12%, 30%);
-  --muted: hsl(240, 8%, 42%);
-  --on-ink: #ffffff;
-  --window: #ffffff;
-  --window-alt: hsl(270, 40%, 97%);
-  --window-line: hsl(270, 40%, 93%);
-  --edge: hsl(240, 30%, 20%);
-  --edge-soft: hsla(240, 30%, 20%, 0.2);
-  --hard: hsl(240, 30%, 20%);
-  --soft-shadow: hsla(260, 45%, 30%, 0.4);
-  --accent: hsl(330, 60%, 46%);
-  --accent-shadow: hsl(330, 60%, 60%);
-  --accent-glyph: hsl(330, 65%, 62%);
-
-  /* Folder tints: strong for tiles, wash for backgrounds */
-  --tint-lilac: hsl(270, 50%, 80%);
-  --tint-pink: hsl(330, 70%, 84%);
-  --tint-blue: hsl(210, 70%, 80%);
-  --tint-sky: hsl(200, 80%, 82%);
-  --tint-teal: hsl(180, 50%, 76%);
-  --tint-yellow: hsl(45, 90%, 76%);
-  --wash-lilac: hsl(270, 50%, 94%);
-  --wash-pink: hsl(330, 70%, 93%);
-  --wash-blue: hsl(210, 70%, 92%);
-  --wash-sky: hsl(200, 80%, 93%);
-  --wash-teal: hsl(180, 50%, 90%);
-  --wash-yellow: hsl(45, 90%, 90%);
-
-  --titlebar-blue: linear-gradient(90deg, hsl(222, 58%, 42%), hsl(212, 60%, 48%));
-  --titlebar-pink: linear-gradient(90deg, hsl(330, 80%, 76%), hsl(330, 80%, 86%));
-  --titlebar-pink-text: hsl(240, 30%, 20%);
-
-  --desk-base: hsl(280, 40%, 90%);
-  --desk-gradient: linear-gradient(180deg, hsl(330, 50%, 88%) 0%, hsl(280, 40%, 85%) 50%, hsl(240, 50%, 82%) 100%);
-  --grid-line: hsla(0, 0%, 100%, 0.38);
-  --dot: hsla(270, 50%, 75%, 0.38);
-  --ghost: hsla(270, 50%, 75%, 0.3);
-  --taskbar: hsla(220, 50%, 25%, 0.97);
-
-  /* Legacy brand tokens still used by shared ui pieces */
-  --brand-pink: hsl(330, 70%, 80%);
-  --brand-purple: hsl(270, 50%, 75%);
-  --brand-blue: hsl(210, 70%, 75%);
-  --retro-bg: hsl(280, 40%, 92%);
-  --retro-dark: hsl(240, 30%, 20%);
+  --ink: #2b1d3f;
+  --ink-soft: #4a3a5f;
+  --muted: #5c4a72;
+  --desk: #ffe4f0;
+  --paper: #fffdfe;
+  --paper-dot: #f3dcea;
+  --pink: #ff4fa3;
+  --pink-deep: #d81f78;
+  --pink-wash: #ffe3f0;
+  --cyan: #38c6ee;
+  --cyan-wash: #dcf5fd;
+  --lemon: #fff07a;
+  --lilac: #c7a6ff;
+  --lilac-wash: #efe6ff;
+  --mint: #b9f2dc;
+  --peach: #ffc9a8;
+  --sticker-shadow: 0 1px 0 rgba(43, 29, 63, 0.06), 0 6px 14px -6px rgba(43, 29, 63, 0.35);
+  --sticker-lift: 0 2px 0 rgba(43, 29, 63, 0.06), 0 14px 24px -10px rgba(43, 29, 63, 0.4);
 }
 
-:root[data-theme="dark"] {
-  --ink: hsl(280, 60%, 94%);
-  --ink-soft: hsl(270, 25%, 80%);
-  --muted: hsl(270, 14%, 68%);
-  --on-ink: hsl(240, 25%, 12%);
-  --window: hsl(240, 22%, 15%);
-  --window-alt: hsl(240, 20%, 19%);
-  --window-line: hsl(240, 16%, 24%);
-  --edge: hsl(270, 30%, 72%);
-  --edge-soft: hsla(270, 30%, 80%, 0.22);
-  --hard: hsl(240, 40%, 4%);
-  --soft-shadow: hsla(240, 60%, 2%, 0.65);
-  --accent: hsl(330, 80%, 74%);
-  --accent-shadow: hsl(330, 55%, 50%);
-  --accent-glyph: hsl(330, 80%, 74%);
-
-  --tint-lilac: hsl(270, 30%, 34%);
-  --tint-pink: hsl(330, 35%, 34%);
-  --tint-blue: hsl(210, 35%, 32%);
-  --tint-sky: hsl(200, 40%, 30%);
-  --tint-teal: hsl(180, 30%, 28%);
-  --tint-yellow: hsl(45, 40%, 30%);
-  --wash-lilac: hsl(270, 25%, 22%);
-  --wash-pink: hsl(330, 25%, 22%);
-  --wash-blue: hsl(210, 25%, 21%);
-  --wash-sky: hsl(200, 28%, 20%);
-  --wash-teal: hsl(180, 22%, 19%);
-  --wash-yellow: hsl(45, 25%, 19%);
-
-  --titlebar-pink: linear-gradient(90deg, hsl(330, 55%, 64%), hsl(330, 55%, 74%));
-
-  --desk-base: hsl(224, 60%, 6%);
-  --desk-gradient: linear-gradient(180deg, hsl(224, 71%, 4%) 0%, hsl(222, 47%, 11%) 50%, hsl(217, 33%, 17%) 100%);
-  --grid-line: hsla(220, 40%, 45%, 0.16);
-  --dot: hsla(270, 40%, 65%, 0.16);
-  --ghost: hsla(270, 50%, 75%, 0.1);
-
-  --brand-pink: hsl(330, 60%, 65%);
-  --brand-purple: hsl(270, 55%, 65%);
-  --brand-blue: hsl(210, 60%, 60%);
-  --retro-bg: hsl(240, 25%, 12%);
-  --retro-dark: hsl(280, 60%, 92%);
-}
-
-@theme {
+@theme inline {
+  --font-sans: var(--font-zen), "Hiragino Maru Gothic ProN", system-ui, sans-serif;
+  --font-hand: var(--font-coming), var(--font-zen), cursive;
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
-  --color-on-ink: var(--on-ink);
-  --color-window: var(--window);
-  --color-window-alt: var(--window-alt);
-  --color-window-line: var(--window-line);
-  --color-edge: var(--edge);
-  --color-edge-soft: var(--edge-soft);
-  --color-hard: var(--hard);
-  --color-accent: var(--accent);
-  --color-accent-glyph: var(--accent-glyph);
-  --color-tint-lilac: var(--tint-lilac);
-  --color-tint-pink: var(--tint-pink);
-  --color-tint-blue: var(--tint-blue);
-  --color-tint-sky: var(--tint-sky);
-  --color-tint-teal: var(--tint-teal);
-  --color-tint-yellow: var(--tint-yellow);
-  --color-wash-lilac: var(--wash-lilac);
-  --color-wash-pink: var(--wash-pink);
-  --color-wash-blue: var(--wash-blue);
-  --color-wash-sky: var(--wash-sky);
-  --color-wash-teal: var(--wash-teal);
-  --color-wash-yellow: var(--wash-yellow);
-
-  --color-brand-pink: var(--brand-pink);
-  --color-brand-purple: var(--brand-purple);
-  --color-brand-blue: var(--brand-blue);
-  --color-retro-bg: var(--retro-bg);
-  --color-retro-dark: var(--retro-dark);
-
-  --shadow-hard-sm: 0 2px 0 var(--hard);
-  --shadow-hard: 0 4px 0 var(--hard);
-  --shadow-hard-lg: 0 6px 0 var(--hard);
-  --shadow-accent: 0 4px 0 var(--accent-shadow);
-  --shadow-window: 0 30px 70px -20px var(--soft-shadow);
-  --shadow-window-sm: 0 18px 40px -18px var(--soft-shadow);
-
-  --animate-float: float 3s ease-in-out infinite;
-  --animate-pulse2: pulse2 2s ease-in-out infinite;
-  --animate-ticker: ticker 48s linear infinite;
-  --animate-swing: swing 3.8s ease-in-out infinite;
-  --animate-blink: blink 1s steps(1) infinite;
-  --animate-pop: pop 450ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  @keyframes pulse2 {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.05); opacity: 0.8; }
-  }
-  @keyframes ticker {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes swing {
-    0%, 100% { transform: rotate(-3.5deg); }
-    50% { transform: rotate(3.5deg); }
-  }
-  @keyframes blink {
-    50% { opacity: 0; }
-  }
-  @keyframes pop {
-    from { opacity: 0; transform: translateY(8px) scale(0.985); }
-    to { opacity: 1; transform: none; }
-  }
-  @keyframes accordion-down {
-    from { height: 0; }
-    to { height: var(--radix-accordion-content-height); }
-  }
-  @keyframes accordion-up {
-    from { height: var(--radix-accordion-content-height); }
-    to { height: 0; }
-  }
-}
-
-/* next/font defines its variables on <body>, so font tokens must resolve where they're used */
-@theme inline {
-  --font-mono: var(--font-dotgothic), "Courier New", monospace;
-  --font-sans: var(--font-nunito), sans-serif;
-  --font-hand: var(--font-caveat), cursive;
+  --color-desk: var(--desk);
+  --color-paper: var(--paper);
+  --color-pink: var(--pink);
+  --color-pink-deep: var(--pink-deep);
+  --color-pink-wash: var(--pink-wash);
+  --color-cyan: var(--cyan);
+  --color-cyan-wash: var(--cyan-wash);
+  --color-lemon: var(--lemon);
+  --color-lilac: var(--lilac);
+  --color-lilac-wash: var(--lilac-wash);
+  --color-mint: var(--mint);
+  --color-peach: var(--peach);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-  }
-
-  /* An open modal window keeps the page behind it still */
-  html:has(dialog[open]) {
-    overflow: hidden;
-  }
-
-  body {
-    background-color: var(--desk-base);
+    background: var(--desk);
     color: var(--ink);
-    min-height: 100vh;
-    position: relative;
-    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 16px;
   }
-
-  a:focus-visible,
-  button:focus-visible {
-    outline: 3px solid hsl(330, 60%, 48%);
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--desk);
+    background-image: radial-gradient(circle at 12px 12px, rgba(255, 255, 255, 0.85) 2.5px, transparent 3px);
+    background-size: 30px 30px;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--lemon);
+    color: var(--ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ink);
     outline-offset: 3px;
+    border-radius: 10px;
   }
-
-  /* Custom cursors */
-  *, *::before, *::after {
-    cursor: url('/cursors/cursor-crosshair.png') 16 16, crosshair !important;
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 2px;
   }
-
-  a, button, [role="button"], label[for],
-  input[type="submit"], input[type="button"],
-  select, .cursor-pointer {
-    cursor: url('/cursors/cursor-pointer.png') 4 4, pointer !important;
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
   }
-
-  /* Inputs keep a text cursor */
-  input[type="text"], input[type="email"], input[type="search"],
-  textarea, [contenteditable] {
-    cursor: text;
+  ::-webkit-scrollbar-thumb {
+    background: var(--lilac);
+    border-radius: 999px;
+    border: 2px solid var(--desk);
   }
 }
 
 @layer components {
-  /* Pastel desktop wallpaper: 40px white grid over the gradient */
-  .desk-grid {
+  /* Binder paper: dotted grid on white */
+  .binder-paper {
+    background-color: var(--paper);
+    background-image: radial-gradient(circle at 11px 11px, var(--paper-dot) 1.6px, transparent 2px);
+    background-size: 22px 22px;
+  }
+
+  /* A die-cut sticker: white cut edge plus a soft lifted shadow */
+  .sticker {
+    box-shadow: 0 0 0 4px #fff, var(--sticker-shadow);
+  }
+  .sticker-lift {
+    box-shadow: 0 0 0 4px #fff, var(--sticker-lift);
+  }
+
+  /* Puffy sticker: glossy highlight on top, a pressed rim underneath */
+  .puffy {
+    box-shadow:
+      0 0 0 5px #fff,
+      inset 0 -5px 0 rgba(43, 29, 63, 0.14),
+      inset 0 5px 8px rgba(255, 255, 255, 0.55),
+      var(--sticker-lift);
+  }
+
+  /* Cut-out figure: a white die-cut outline that follows the artwork's alpha */
+  .die-cut {
+    filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+      drop-shadow(0 10px 12px rgba(43, 29, 63, 0.3));
+  }
+
+  /* Washi tape: translucent paper with torn, zigzag ends. Patterns vary per strip. */
+  .washi {
+    background-color: var(--washi-b, #fff8c2);
+    background-image: repeating-linear-gradient(45deg, var(--washi-a, var(--lemon)) 0 7px, var(--washi-b, #fff8c2) 7px 14px);
+    opacity: 0.9;
+    clip-path: polygon(0 0, 4px 25%, 0 50%, 4px 75%, 0 100%, 100% 100%, calc(100% - 4px) 75%, 100% 50%, calc(100% - 4px) 25%, 100% 0);
+  }
+  .washi-dots {
+    background-image: radial-gradient(circle, var(--washi-a) 2.6px, transparent 3px);
+    background-size: 11px 11px;
+    background-position: 2px 0;
+  }
+  .washi-gingham {
     background-image:
-      repeating-linear-gradient(0deg, transparent 0 39px, var(--grid-line) 39px 40px),
-      repeating-linear-gradient(90deg, transparent 0 39px, var(--grid-line) 39px 40px);
+      linear-gradient(90deg, color-mix(in srgb, var(--washi-a) 55%, transparent) 50%, transparent 50%),
+      linear-gradient(0deg, color-mix(in srgb, var(--washi-a) 55%, transparent) 50%, transparent 50%);
+    background-size: 12px 12px;
+  }
+  .washi-grid {
+    background-image:
+      linear-gradient(90deg, var(--washi-a) 1.5px, transparent 1.5px),
+      linear-gradient(0deg, var(--washi-a) 1.5px, transparent 1.5px);
+    background-size: 9px 9px;
+  }
+  .washi-scallop {
+    background-image: radial-gradient(circle at 50% 0, var(--washi-a) 4px, transparent 4.5px), radial-gradient(circle at 50% 100%, var(--washi-a) 4px, transparent 4.5px);
+    background-size: 10px 100%;
   }
 
-  .dot-grid {
-    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.6px);
-    background-size: 18px 18px;
-  }
-
-  .titlebar-blue {
-    background: var(--titlebar-blue);
-    color: #ffffff;
-  }
-
-  .titlebar-pink {
-    background: var(--titlebar-pink);
-    color: var(--titlebar-pink-text);
-  }
-
-  .barcode {
-    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 13px);
+  /* Binder ring holes down the left edge of a page */
+  .ring-holes {
+    background-image: radial-gradient(circle at 50% 50%, var(--desk) 7px, rgba(43, 29, 63, 0.12) 7.5px, transparent 9px);
+    background-size: 100% 88px;
+    background-position: 0 24px;
   }
 }
 
-@layer utilities {
-  .font-mono {
-    font-family: var(--font-dotgothic), "Courier New", monospace !important;
-  }
+@keyframes peel-hint {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-6deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ticker,
-  .animate-swing,
-  .animate-blink,
-  .animate-pop,
-  .animate-float,
-  .animate-bounce,
-  .animate-pulse {
-    animation: none !important;
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
+}
+
+/* Headings use Short Stack, which ships one weight. Unlayered so it wins over weight utilities
+   and the browser never synthesizes a faux bold. The h1 name uses Coming Soon. */
+h2,
+h3,
+h4 {
+  font-family: var(--font-stack), var(--font-zen), system-ui, sans-serif;
+}
+h2,
+h3,
+h4,
+h2 *,
+h3 *,
+h4 * {
+  font-weight: 400;
+}
+
+/* Custom cursors: a pink sticker arrow everywhere, and a star wand on anything clickable.
+   The text cursor stays native wherever text can be selected or typed. */
+:root {
+  --cursor-arrow: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 3l18 10.5-7.6 1.9 4.6 8.4-3.6 1.9-4.6-8.5L5.3 23Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M4 3l18 10.5-7.6 1.9 4.6 8.4-3.6 1.9-4.6-8.5L5.3 23Z%22 fill=%22%23ff4fa3%22 stroke=%22%232b1d3f%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%228.6%22 cy=%229.4%22 r=%221.3%22 fill=%22%23fff%22 opacity=%22.8%22/%3E%3C/svg%3E") 4 3, auto;
+  --cursor-wand: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M11 11l17 17%22 stroke=%22%23fff%22 stroke-width=%227%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M11 11l17 17%22 stroke=%22%232b1d3f%22 stroke-width=%224.4%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M11 11l17 17%22 stroke=%22%23c7a6ff%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M8 1.5l1.9 4 4.4.5-3.2 3 .9 4.3L8 11.1l-4 2.2.9-4.3-3.2-3 4.4-.5Z%22 fill=%22%23fff%22 stroke=%22%23fff%22 stroke-width=%224%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8 1.5l1.9 4 4.4.5-3.2 3 .9 4.3L8 11.1l-4 2.2.9-4.3-3.2-3 4.4-.5Z%22 fill=%22%23fff07a%22 stroke=%22%232b1d3f%22 stroke-width=%221.5%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 8 7, pointer;
+}
+html {
+  cursor: var(--cursor-arrow);
+}
+a[href],
+button:not(:disabled),
+[role="button"],
+label[for],
+summary,
+select {
+  cursor: var(--cursor-wand);
+}
+input,
+textarea,
+[contenteditable="true"],
+.select-all {
+  cursor: text;
 }

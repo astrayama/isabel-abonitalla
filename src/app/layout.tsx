@@ -1,64 +1,61 @@
-import type { Metadata } from "next";
-import { Nunito, DotGothic16, Caveat } from "next/font/google";
-import { ThemeProvider } from 'next-themes';
+import type { Metadata, Viewport } from "next";
+import { Coming_Soon, Short_Stack, Zen_Maru_Gothic } from "next/font/google";
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
-import Background from "@/components/layout/Background";
-import FloatingDecor from "@/components/layout/FloatingDecor";
-import Taskbar from "@/components/layout/Taskbar";
-import TickerStrip from "@/components/layout/TickerStrip";
 
-const nunito = Nunito({
+// Body copy: Zen Maru Gothic; headings: Short Stack (single weight); her name and handwritten notes: Coming Soon
+const zen = Zen_Maru_Gothic({
   subsets: ["latin"],
-  variable: "--font-nunito",
+  variable: "--font-zen",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["500", "700", "900"],
 });
 
-const dotGothic = DotGothic16({
+const shortStack = Short_Stack({
   subsets: ["latin"],
-  variable: "--font-dotgothic",
+  variable: "--font-stack",
   display: "swap",
   weight: "400",
 });
 
-const caveat = Caveat({
-  weight: ["500", "700"],
+const comingSoon = Coming_Soon({
   subsets: ["latin"],
-  variable: "--font-caveat",
+  variable: "--font-coming",
   display: "swap",
+  weight: "400",
 });
+
+const title = "Isabel Abonitalla · Product Manager who builds";
+const description =
+  "Isabel Abonitalla is a new-grad product manager who builds what she specs: BS in Cloud Computing & Solutions from Purdue, former Roblox PM intern and Microsoft SWE intern. Open to PM and product engineer roles.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://isabel-abonitalla.vercel.app"),
-  title: "Isabel Abonitalla - Product Builder, CS Undergrad, Accessibility Advocate",
-  description: "Portfolio of Isabel Abonitalla: Product Builder, Computer Science Undergrad, and Accessibility Advocate, designed in a retro kawaii OS aesthetic.",
+  title,
+  description,
   openGraph: {
-    title: "Isabel Abonitalla - Product Builder, CS Undergrad, Accessibility Advocate",
-    description: "Portfolio of Isabel Abonitalla: Product Builder, Computer Science Undergrad, and Accessibility Advocate, designed in a retro kawaii OS aesthetic.",
+    title,
+    description,
     url: "https://isabel-abonitalla.vercel.app",
-    siteName: "Isabel Abonitalla Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1024,
-        height: 682,
-        alt: "Isabel Abonitalla - Portfolio Preview",
-      },
-    ],
+    siteName: "Isabel Abonitalla",
+    images: [{ url: "/og-image.png", width: 1024, height: 682, alt: "Isabel Abonitalla's portfolio" }],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Isabel Abonitalla - Product Builder, CS Undergrad, Accessibility Advocate",
-    description: "Portfolio of Isabel Abonitalla: Product Builder, Computer Science Undergrad, and Accessibility Advocate, designed in a retro kawaii OS aesthetic.",
+    title,
+    description,
     images: ["/og-image.png"],
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#ffe4f0",
 };
 
 export default function RootLayout({
@@ -67,17 +64,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={`${nunito.variable} ${dotGothic.variable} ${caveat.variable} font-sans antialiased pb-12`}>
-        <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
-          <Background />
-          <FloatingDecor />
-          <div className="relative z-10">
-            <TickerStrip />
-            {children}
-          </div>
-          <Taskbar />
-        </ThemeProvider>
+    <html lang="en" className="scroll-smooth">
+      <body className={`${zen.variable} ${shortStack.variable} ${comingSoon.variable} font-sans text-ink antialiased`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:font-black focus:text-white"
+        >
+          Skip to content
+        </a>
+        {children}
         <Analytics />
         <SpeedInsights />
       </body>
